@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-07T02:16:00.252062Z",
+  "generatedAt": "2026-12-07T04:13:06.314762Z",
   "branches": 113,
-  "items": 63619,
-  "sizeKB": 3606,
+  "items": 63578,
+  "sizeKB": 3605,
   "chains": {
     "ppeum": {
       "branches": 10,
-      "items": 1660,
+      "items": 1662,
       "failed": [],
       "reusedPrevious": false
     },
@@ -18,12 +18,10 @@
     },
     "velyb": {
       "branches": 58,
-      "items": 43552,
+      "items": 55969,
       "failed": [],
-      "reusedPrevious": true
+      "reusedPrevious": false
     }
   },
-  "warnings": [
-    "블리비의원: 실패 0곳 (지난 수집본 사용)"
-  ]
+  "warnings": []
 }
