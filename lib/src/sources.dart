@@ -184,33 +184,36 @@ class UniSource implements ChainSource {
 
 /// 블리비: 지점마다 이벤트 게시판(/community/community01.php?tb=event_multi&etc5=지점)이 있고
 /// 여러 쪽(p=1, 2, …)에 이벤트 카드(.boardList > ul > li)가 나뉘어 있다.
-/// 카드: 이벤트 이름(.t01, 앞에 [지점]), 마감(.date 'YYYY-MM-DD까지'), 상품(.slist li: strong 이름,
-/// .o_price01 판매가, .s_price01 del 원래 가격). 지점 목록은 같은 화면의 지점 탭(#tab_menu01_new)에 있다.
+/// 카드: 이벤트 이름(.t01), 마감(.date 'YYYY-MM-DD까지'), 상품(.slist li: strong 이름,
+/// .o_price01 판매가, .s_price01 del 원래 가격). 지점 목록은 같은 화면의 지점 탭(#tab_menu01)에 있다.
+/// 모바일 홈페이지(m.velyb.kr)는 2026-12부터 www로 넘기기만 하고, 지점 탭 이름도 바뀌었다.
 class VelybSource implements ChainSource {
   const VelybSource();
 
-  static const site = 'https://m.velyb.kr';
+  static const site = 'https://www.velyb.kr';
   static const _board = '$site/community/community01.php?tb=event_multi';
 
   /// 한 지점에서 읽을 최대 쪽 수 (보통 4쪽 안팎).
   static const maxPages = 15;
 
-  /// 지점 이름 → 지역. 홈페이지에는 지역 묶음이 없어서 직접 관리한다 (2026-10 확인).
+  /// 지점 이름 → 지역. 홈페이지에는 지역 묶음이 없어서 직접 관리한다 (2026-12 확인).
+  /// 아직 문을 열지 않은 지점(지점 탭에서 링크가 아닌 곳)도 미리 넣어 둔다.
   /// 새 지점이 생기면 지역이 비어서 수집 결과의 warnings에 나온다.
   static const regions = {
     '강남역점': '서울', '건대점': '서울', '구로점': '서울', '노원점': '서울', //
     '리저브 청담점': '서울', '명동점': '서울', '목동점': '서울', '발산점': '서울',
     '영등포점': '서울', '용산점': '서울', '왕십리점': '서울', '잠실점': '서울',
-    '청량리점': '서울', '홍대점': '서울',
+    '청량리점': '서울', '홍대점': '서울', '연신내점': '서울',
     '경기 광주점': '경기·인천', '광명점': '경기·인천', '구리점': '경기·인천',
     '김포점': '경기·인천', '동탄점': '경기·인천', '부천점': '경기·인천',
     '분당점': '경기·인천', '성남 모란점': '경기·인천', '수원점': '경기·인천',
     '수원 인계점': '경기·인천', '안산점': '경기·인천', '안양점': '경기·인천',
     '용인 수지점': '경기·인천', '의정부점': '경기·인천', '인천 구월점': '경기·인천',
     '인천 부평점': '경기·인천', '일산점': '경기·인천', '평택점': '경기·인천',
-    '하남 미사점': '경기·인천', '시흥점': '경기·인천',
+    '하남 미사점': '경기·인천', '시흥점': '경기·인천', '인천 검단점': '경기·인천',
     '원주점': '강원', '춘천점': '강원',
-    '대전점': '충청', '세종점': '충청', '천안점': '충청', '청주점': '충청',
+    '대전점': '충청', '세종점': '충청', '청주점': '충청',
+    '천안점': '충청', '천안 불당점': '충청',
     '광주점': '전라', '광주 첨단점': '전라', '순천점': '전라', '전주점': '전라',
     '경주점': '경상', '구미점': '경상', '김해점': '경상', '대구 동성로점': '경상',
     '마산점': '경상', '부산 경성대점': '경상', '부산 남포점': '경상',
@@ -232,7 +235,7 @@ class VelybSource implements ChainSource {
   ) async {
     final doc = html.parse(await fetch(_board));
     final names = <String>{
-      for (final a in doc.querySelectorAll('#tab_menu01_new li a'))
+      for (final a in doc.querySelectorAll('#tab_menu01 li a'))
         if (_text(a).endsWith('점')) _text(a),
     };
     return [

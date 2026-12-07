@@ -1,33 +1,60 @@
-<!-- 블리비 이벤트 게시판 일부 (2026-10 구조): 지점 탭과 이벤트 카드. -->
+<!-- 블리비 이벤트 게시판 일부 (2026-12 구조): 지점 탭과 이벤트 카드.
+     지점 탭 id가 tab_menu01_new → tab_menu01로 바뀌고, 지점 이름이 .t01 앞의
+     [지점] 대신 .branch로 빠졌다. -->
 <html><head><title>블리비의원 ::: 이벤트</title></head><body>
-<div id="tab_menu01_new"><ul class="">
-  <li class="on"><a href="/community/community01.php?tb=event_multi&etc5=강남역점&sField=">강남역점</a></li>
-  <li class=""><a href="/community/community01.php?tb=event_multi&etc5=부산 서면점&sField=">부산 서면점</a></li>
-  <li class="no_opened"><span>시흥점</span></li>
-</ul></div>
-<div class="boardList" style="margin: 0 10px;"><ul>
-  <li>
-    <div class="imgWrap"><img src="http://www.velyb.kr/_data/event_multi/2026/1.jpg" class="img"/></div>
-    <div class="cont">
-      <div class="title">
-        <p class="t01"><span>[강남역점]</span> 메가세일 페스타</p>
-        <span class="date">2026-10-17까지</span>
+<div id="tab_menu01">
+  <ul>
+    <li class="on"><a href="/community/community01.php?tb=event_multi&etc5=강남역점">강남역점</a></li>
+    <li class=""><a href="/community/community01.php?tb=event_multi&etc5=부산 서면점">부산 서면점</a></li>
+    <li><span>시흥점</span></li>
+  </ul>
+</div>
+<div class="boardList" style="width: 95%; max-width: 1400px; margin: auto;">
+  <ul>
+    <li>
+      <div class="imgWrap"><img src="/_data/event_multi/2026/1.jpg" alt="강남역점 이벤트 이미지" class="img" /></div>
+      <div class="cont">
+        <div class="top">
+          <p class="branch"><span>강남역점</span></p>
+          <span class="date">2026-12-12까지</span>
+        </div>
+        <div class="title">
+          <p class="t01">겨울맞이 이벤트</p>
+          <p class="t02">추운 겨울을 따뜻하게 만들어 줄 윈터 특가전♥️</p>
+        </div>
+        <ul class="slist">
+          <li>
+            <strong>톤업 치트키(레이저토닝/비타민관리/아쿠아필) 30회</strong>
+            <p class="price01">
+              <span class="sale">49<b>%</b></span>
+              <span class="o_price01"><b>290,000</b>원</span>
+              <span class="s_price01"><del>579,000</del>원</span>
+            </p>
+          </li>
+          <li>
+            <strong>※체험가는 첫 방문 이후 각 항목 1회씩 가능합니다.</strong>
+          </li>
+        </ul>
       </div>
-      <ul class="slist">
-        <li><strong>♥️메가세일♥️온다 리프팅(고강도 극초단파) 10,000J 한정가</strong>
-          <p class="price01"><span class="sale">49<b>%</b></span><span class="o_price01">23,000원</span><span class="s_price01"><del>45,500</del>원</span></p></li>
-        <li><strong>상담 후 결정</strong><p class="price01"></p></li>
-      </ul>
-    </div>
-  </li>
-  <li>
-    <div class="cont">
-      <div class="title"><p class="t01"><span>[강남역점]</span> 부위별 필러</p><span class="date">상시</span></div>
-      <ul class="slist">
-        <li><strong>필러(국산 아띠에르) 1cc 체험가</strong>
-          <p class="price01"><span class="o_price01">49,000원</span><span class="s_price01"><del>99,000</del>원</span></p></li>
-      </ul>
-    </div>
-  </li>
-</ul></div>
+    </li>
+    <li>
+      <div class="cont">
+        <div class="top">
+          <p class="branch"><span>강남역점</span></p>
+          <span class="date"></span>
+        </div>
+        <div class="title"><p class="t01">부위별 필러</p></div>
+        <ul class="slist">
+          <li>
+            <strong>필러(국산 아띠에르) 1cc 체험가</strong>
+            <p class="price01">
+              <span class="o_price01"><b>49,000</b>원</span>
+              <span class="s_price01"><del>99,000</del>원</span>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </li>
+  </ul>
+</div>
 </body></html>

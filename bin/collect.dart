@@ -38,6 +38,11 @@ Future<void> main(List<String> args) async {
       ];
       if (maxBranches != null) branches = branches.take(maxBranches).toList();
       stdout.writeln('${source.chain.label}: 지점 ${branches.length}곳');
+      // 지점을 하나도 못 찾으면 읽을 것이 없으니 실패로 적는다 (그냥 넘기면 지난
+      // 수집본을 쓰면서 '실패 0곳'으로 보여 홈페이지가 바뀐 것을 모르고 지나친다).
+      if (branches.isEmpty) {
+        failed.add('지점 목록: 지점 0곳 (홈페이지 구조가 바뀌었을 수 있음)');
+      }
       for (final branch in branches) {
         try {
           final found = source is VelybSource
@@ -79,8 +84,12 @@ Future<void> main(List<String> args) async {
       reused = chainItems.isNotEmpty;
     }
     if (failed.isNotEmpty || reused) {
+      // 왜 실패했는지 몇 개는 경고에 바로 보여 준다 (전체는 chains의 failed에 있다).
+      final why = failed.take(3).join(' / ');
       warnings.add(
-        '${source.chain.label}: 실패 ${failed.length}곳${reused ? ' (지난 수집본 사용)' : ''}',
+        '${source.chain.label}: 실패 ${failed.length}곳'
+        '${reused ? ' (지난 수집본 사용)' : ''}'
+        '${why.isEmpty ? '' : ' — $why'}${failed.length > 3 ? ' …' : ''}',
       );
     }
     chains[source.chain.name] = {

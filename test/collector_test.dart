@@ -88,7 +88,8 @@ void main() {
       ]);
       expect(
         branches.first.url,
-        contains('etc5=%EA%B0%95%EB%82%A8%EC%97%AD%EC%A0%90'),
+        'https://www.velyb.kr/community/community01.php?tb=event_multi'
+            '&act=list&etc5=%EA%B0%95%EB%82%A8%EC%97%AD%EC%A0%90&p=1',
       );
     });
 
@@ -103,11 +104,11 @@ void main() {
         ),
         [
           (
-            '메가세일 페스타',
-            '♥️메가세일♥️온다 리프팅(고강도 극초단파) 10,000J 한정가',
-            23000,
-            45500,
-            DateTime(2026, 10, 17),
+            '겨울맞이 이벤트',
+            '톤업 치트키(레이저토닝/비타민관리/아쿠아필) 30회',
+            290000,
+            579000,
+            DateTime(2026, 12, 12),
           ),
           ('부위별 필러', '필러(국산 아띠에르) 1cc 체험가', 49000, 99000, null),
         ],
