@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-22T02:44:26.540388Z",
+  "generatedAt": "2026-12-23T01:09:54.223183Z",
   "branches": 114,
-  "items": 65104,
-  "sizeKB": 3711,
+  "items": 65165,
+  "sizeKB": 3716,
   "chains": {
     "ppeum": {
       "branches": 10,
-      "items": 2475,
+      "items": 2479,
       "failed": [],
       "reusedPrevious": false
     },
     "uni": {
       "branches": 46,
-      "items": 42330,
+      "items": 42436,
       "failed": [],
       "reusedPrevious": false
     },
     "velyb": {
       "branches": 58,
-      "items": 56180,
+      "items": 56187,
       "failed": [],
       "reusedPrevious": false
     }
